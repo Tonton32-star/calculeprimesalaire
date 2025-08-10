@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Calcul salaire dub and co </title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: Arial, sans-serif; background: #0f172a; color: white; text-align: center; padding: 40px; }
+  .box { max-width: 400px; margin: auto; background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; }
+  input { width: 90%; padding: 10px; margin: 10px 0; border-radius: 6px; border: none; font-size: 1em; }
+  button { padding: 10px 20px; border: none; border-radius: 6px; background: #06b6d4; color: black; font-weight: bold; cursor: pointer; }
+  button:hover { background: #0891b2; }
+  .result { font-size: 1.4em; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <img src="dub.png" alt="Logo" style="max-width:120px; margin-bottom:15px;">
+  <h2>💰 Calcul Salaire GTA RP</h2>
+  
+  <label>Montant gagné (€)</label><br>
+  <input type="number" id="montant" placeholder="Ex: 5000"><br>
+  
+  <label>Pourcentage à appliquer (%)</label><br>
+  <input type="number" id="pourcentage" placeholder="Ex: 30"><br>
+  
+  <button onclick="calculer()">Calculer</button>
+  
+  <div class="result" id="resultat">Résultat : —</div>
+</div>
+
+
+<script>
+function calculer() {
+  let montant = parseFloat(document.getElementById("montant").value) || 0;
+  let pourcentage = parseFloat(document.getElementById("pourcentage").value) || 0;
+  
+  let net = montant * (pourcentage / 100);
+  
+  document.getElementById("resultat").innerText = "Résultat : " + net.toFixed(2) + " €";
+}
+</script>
+
+</body>
+</html>
